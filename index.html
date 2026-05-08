@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loreanne Rodelas · Portfolio</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fff5f9;
+      font-family: 'Inter', sans-serif;
+      color: #1e191c;
+      line-height: 1.5;
+    }
+
+    :root {
+      --pink-primary: #f25a9e;
+      --pink-dark: #c23b74;
+      --pink-soft: #ffe2ef;
+      --pink-light: #fff0f6;
+      --gray-text: #5b4e55;
+      --gray-dark: #2d282b;
+      --white: #ffffff;
+      --shadow: 0 10px 30px -12px rgba(242, 90, 158, 0.15);
+      --border: 1px solid #ffe0ed;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    /* Navigation */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 3rem;
+      border-bottom: 2px solid var(--pink-soft);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+    }
+    .logo span {
+      color: var(--gray-dark);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--gray-text);
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--pink-primary);
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .hero-content {
+      flex: 1.5;
+    }
+    .hero-badge {
+      background: var(--pink-soft);
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pink-dark);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero h1 .pink {
+      color: var(--pink-primary);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray-text);
+      margin-bottom: 1.5rem;
+      max-width: 90%;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .stat {
+      text-align: left;
+    }
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+    }
+    .hero-avatar {
+      flex: 1;
+      text-align: center;
+    }
+    .avatar {
+      width: 220px;
+      height: 220px;
+      background: linear-gradient(135deg, var(--pink-soft), #ffd9e8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+    .avatar i {
+      font-size: 5rem;
+      color: var(--pink-dark);
+    }
+
+    /* Section titles */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.5rem 0;
+      border-left: 5px solid var(--pink-primary);
+      padding-left: 1rem;
+    }
+
+    /* Project Grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: var(--border);
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--pink-primary);
+    }
+    .project-icon {
+      font-size: 2rem;
+      color: var(--pink-primary);
+      margin-bottom: 1rem;
+    }
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-card p {
+      color: var(--gray-text);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .tech {
+      background: var(--pink-soft);
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--pink-dark);
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--pink-dark);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .project-link:hover {
+      color: var(--pink-primary);
+    }
+
+    /* Skills section */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .skill-card {
+      background: var(--white);
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      text-align: center;
+      border: var(--border);
+    }
+    .skill-card i {
+      font-size: 2rem;
+      color: var(--pink-primary);
+      margin-bottom: 0.5rem;
+    }
+    .skill-card h4 {
+      margin-bottom: 0.3rem;
+    }
+    .skill-card p {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+    }
+
+    /* Just for Fun Section - replaced Education */
+    .fun-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .fun-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      border: var(--border);
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+    .fun-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: var(--pink-primary);
+    }
+    .fun-icon {
+      font-size: 2.5rem;
+      color: var(--pink-primary);
+      margin-bottom: 1rem;
+    }
+    .fun-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: var(--gray-dark);
+    }
+    .fun-card p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .fun-emoji {
+      font-size: 1.2rem;
+      margin-top: 0.75rem;
+      display: inline-block;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: var(--pink-light);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      margin: 3rem 0 1rem;
+    }
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    .social-icons a {
+      color: var(--pink-dark);
+      font-size: 1.8rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: var(--pink-primary);
+      transform: translateY(-3px);
+    }
+    .btn {
+      background: var(--pink-primary);
+      color: white;
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      font-size: 0.75rem;
+      color: #a38a96;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 1.5rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { max-width: 100%; }
+      .nav { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Navigation -->
+  <div class="nav">
+    <div class="logo">Loreanne Rodelas</div>
+    <div class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#fun">Just for Fun</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> San Nicolas, Alcala, Pangasinan</div>
+      <h1>3rd Year <span class="pink">IT Student</span><br>at UEP</h1>
+      <p>Building systems that matter — from web platforms to security tools. Focused on clean code, user safety, and real-world impact.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">BSIT</div>
+          <div class="stat-label">University of Eastern Pangasinan</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar">
+        <img src="assets/Loreanne.jpg" alt="Loreanne Rodelas" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects Section -->
+  <div id="projects">
+    <h2 class="section-title"><i class="fas fa-code"></i> Featured Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-school"></i></div>
+        <h3>UEP Learning Hub</h3>
+        <p>University portal enhancement with role-based access (admin/students/faculty), secure authentication, and intuitive grade viewing system. Improved user experience for 500+ students.</p>
+        <div class="tech-stack">
+          <span class="tech">Laravel</span>
+          <span class="tech">MySQL</span>
+          <span class="tech">Bootstrap</span>
+        </div>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-church"></i></div>
+        <h3>Holy Cross Parish Records</h3>
+        <p>Digital filing system for church records — replaced paper logs with encrypted digital storage. Ensured data integrity and secure access for parish staff.</p>
+        <div class="tech-stack">
+          <span class="tech">PHP</span>
+          <span class="tech">MySQL</span>
+          <span class="tech">Tailwind</span>
+        </div>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-gamepad"></i></div>
+        <h3>Traffic Quest</h3>
+        <p>3D educational game built in Unity teaching road safety and traffic rules. Features AI vehicle behaviors and interactive quizzes.</p>
+        <div class="tech-stack">
+          <span class="tech">Unity</span>
+          <span class="tech">C#</span>
+          <span class="tech">Blender</span>
+        </div>
+        <a href="#" class="project-link">Play Demo →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-qrcode"></i></div>
+        <h3>Barangay QR Attendance</h3>
+        <p>Hardware-software integration for community events. QR code scanning + real-time dashboard for barangay officials to track residents.</p>
+        <div class="tech-stack">
+          <span class="tech">Flask</span>
+          <span class="tech">Arduino</span>
+          <span class="tech">QR Code API</span>
+        </div>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-database"></i></div>
+        <h3>UEP Alumni Tracker</h3>
+        <p>Graduate tracking system for university records. Dashboard for alumni employment data and engagement metrics. (Pending final approval)</p>
+        <div class="tech-stack">
+          <span class="tech">Laravel</span>
+          <span class="tech">Chart.js</span>
+          <span class="tech">REST API</span>
+        </div>
+        <span style="font-size:0.7rem; color:#c23b74; background:#ffe2ef; padding:2px 8px; border-radius:20px;">Pending Release</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Secure Login System</h3>
+        <p>Two-factor authentication implementation with email OTP and QR verification. Built as a security module for local government pilot.</p>
+        <div class="tech-stack">
+          <span class="tech">PHP</span>
+          <span class="tech">PHPMailer</span>
+          <span class="tech">Bootstrap</span>
+        </div>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div id="skills">
+    <h2 class="section-title"><i class="fas fa-cogs"></i> Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <i class="fab fa-laravel"></i>
+        <h4>Laravel / PHP</h4>
+        <p>Web apps, authentication, REST APIs</p>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-js"></i>
+        <h4>JavaScript</h4>
+        <p>Vanilla JS, APIs, DOM manipulation</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-database"></i>
+        <h4>MySQL</h4>
+        <p>Database design, queries, optimization</p>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-unity"></i>
+        <h4>Unity / C#</h4>
+        <p>2D/3D game development</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-code"></i>
+        <h4>HTML5 / CSS3</h4>
+        <p>Responsive design, Flexbox/Grid</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-lock"></i>
+        <h4>Security Basics</h4>
+        <p>Authentication, input validation, hashing</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Just for Fun Section - Replaces Education -->
+  <div id="fun">
+    <h2 class="section-title"><i class="fas fa-heart"></i> Just for Fun</h2>
+    <p style="margin-bottom: 1rem; color: var(--gray-text);">When I'm not coding, here's what fills my free time with joy and creativity.</p>
+    <div class="fun-grid">
+      
+      <!-- Crochetting Card -->
+      <div class="fun-card">
+        <div class="fun-icon"><i class="fas fa-paintbrush"></i></div>
+        <h3>🧶 Crochetting</h3>
+        <p>Turning yarn into wearable art and cozy comfort — one loop at a time. I love blending colors and textures to create unique pieces that feel personal and handmade. It's my way of bringing imagination to life through fabric.</p>
+        <span class="fun-emoji">✨🧵🪡</span>
+      </div>
+      
+      <!-- Genshin Impact Card -->
+      <div class="fun-card">
+        <div class="fun-icon"><i class="fas fa-dragon"></i></div>
+        <h3>⚔️ Genshin Impact</h3>
+        <p>I'm constantly amazed by how seamless the gameplay feels — the elemental reaction system, the open-world exploration, and the way every character has a unique fighting style. It's not just a game; it's a masterclass in interactive design and storytelling.</p>
+        <span class="fun-emoji">🌍⚡🗡️</span>
+      </div>
+      
+      <!-- Reading (Jonaxx) Card -->
+      <div class="fun-card">
+        <div class="fun-icon"><i class="fas fa-book-heart"></i></div>
+        <h3>📖 Reading Romance on Jonaxx</h3>
+        <p>There's something magical about getting lost in romantic e-books on the Jonaxx App. The stories pull you in with emotional depth, relatable characters, and kilig moments that make your heart flutter. It's my escape into worlds full of love, growth, and happy endings.</p>
+        <span class="fun-emoji">💕📱💌</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <div id="contact" class="contact-section">
+    <i class="fas fa-folder-open" style="font-size: 2.5rem; color: var(--pink-primary); margin-bottom: 0.5rem;"></i>
+    <h3 style="margin-bottom: 0.5rem;">Let's Connect</h3>
+    <p style="margin-bottom: 1rem;">View my full portfolio, source code, and project documentation.</p>
+    <div class="social-icons">
+      <a href="https://github.com/Loreanne24"><i class="fab fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/rdlsloreanne24/"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:rodelasloreanne@gmail.com"><i class="fas fa-envelope"></i></a>
+      <a href="https://www.instagram.com/rodelasloreanne/"><i class="fab fa-instagram"></i></a>
+    </div>
+    <a href="#" class="btn"><i class="fas fa-download"></i> Download Resume (PDF)</a>
+  </div>
+
+  <footer>
+    <p>Loreanne Lucido Rodelas · BSIT · University of Eastern Pangasinan · San Nicolas, Alcala, Pangasinan</p>
+    <p style="margin-top: 0.5rem;">© 2026 · Built with <i class="fas fa-heart" style="color: var(--pink-primary);"></i></p>
+  </footer>
+</div>
+</body>
+</html>
